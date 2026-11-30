@@ -4,3 +4,6 @@ showSidebarNavigation = false
 
 [browser]
 gatherUsageStats = false
+
+[logger]
+hideWelcomeMessage = true
