@@ -1,0 +1,7 @@
+Characteristic,Segment,Count,LightGBM_Error_Pct,XGBoost_Error_Pct,RandomForest_Error_Pct
+Zero_Additives,additives_n == 0,15658,3.23,3.44,4.27
+Zero_Additives,additives_n > 0,12515,2.12,2.27,2.84
+Missing_Nutrients,2+ Missing Nutrients,5724,3.11,3.2,3.84
+Missing_Nutrients,Complete/1 Missing,22449,2.64,2.85,3.58
+Ingredient_Length,Normal/Long (>=40 chars),21677,3.34,3.51,4.33
+Ingredient_Length,Short Text (<40 chars),6496,0.74,0.95,1.31

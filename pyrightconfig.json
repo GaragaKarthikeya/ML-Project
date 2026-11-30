@@ -1,0 +1,10 @@
+{
+  "pythonVersion": "3.12",
+  "pythonPlatform": "Windows",
+  "include": ["."],
+  "exclude": ["dataset", "outputs", "reference", "docs", "__pycache__"],
+  "extraPaths": ["."],
+  "typeCheckingMode": "basic",
+  "reportMissingModuleSource": "none",
+  "reportMissingImports": "warning"
+}

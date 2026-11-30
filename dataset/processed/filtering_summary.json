@@ -1,0 +1,34 @@
+{
+    "source_archive": "E:\\ML\\Project\\dataset\\raw\\openfoodfacts-mongodbdump\\openfoodfacts-mongodbdump",
+    "output_csv": "E:\\ML\\Project\\dataset\\processed\\nova_cleaned_dataset.csv",
+    "scanned_documents": 4950000,
+    "total_records_saved": 140864,
+    "nova_distribution": {
+        "1": 32700,
+        "2": 8164,
+        "3": 44000,
+        "4": 56000
+    },
+    "time_elapsed_seconds": 670.0,
+    "fields_extracted": [
+        "code",
+        "product_name",
+        "nova_group",
+        "energy_kcal_100g",
+        "fat_100g",
+        "saturated_fat_100g",
+        "carbohydrates_100g",
+        "sugars_100g",
+        "fiber_100g",
+        "proteins_100g",
+        "salt_100g",
+        "sodium_100g",
+        "additives_n",
+        "additives_tags",
+        "ingredients_n",
+        "ingredients_text",
+        "categories_tags",
+        "countries_tags",
+        "nutriscore_grade"
+    ]
+}

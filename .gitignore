@@ -1,0 +1,16 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+.DS_Store
+Thumbs.db
+catboost_info/
+
+# Raw 94 GB MongoDB archive & >100 MB regenerated dense CSV splits
+# (Run python src/eda_and_preprocess.py on dataset/processed/nova_cleaned_final.csv to regenerate X_*.csv)
+dataset/raw/
+dataset/processed/X_train.csv
+dataset/processed/X_train_scaled.csv
+dataset/processed/X_test.csv
+dataset/processed/X_test_scaled.csv
+dataset/processed/nova_cleaned_dataset.csv

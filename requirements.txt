@@ -1,0 +1,24 @@
+# Core scientific & tabular data stack
+numpy>=2.2.0
+pandas>=2.2.0
+scipy>=1.14.0
+scikit-learn>=1.6.0
+joblib>=1.4.0
+
+# Gradient boosting models
+lightgbm>=4.5.0
+xgboost>=2.1.0
+catboost>=1.2.5
+
+# Visualization & interactive Streamlit UI
+matplotlib>=3.9.0
+seaborn>=0.13.0
+plotly>=5.24.0
+streamlit>=1.40.0
+
+# Optional: needed only if re-extracting from raw MongoDB BSON archive
+# pymongo>=4.8.0
+
+# Optional: needed only to regenerate docs/NOVA_Project_Report.pdf
+# reportlab>=4.2.0
+# pypdf>=5.0.0

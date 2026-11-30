@@ -1,0 +1,29 @@
+Feature_Set,Num_Features,Model,Test_Accuracy_Pct,Test_Macro_F1,NOVA1_F1,NOVA2_F1,NOVA3_F1,NOVA4_F1,Train_Sec
+1. Nutrition Only,24,Decision Tree,72.5,0.7382,0.8059,0.7674,0.6505,0.729,0.9
+1. Nutrition Only,24,Random Forest,79.8,0.8086,0.8552,0.8333,0.7455,0.8003,4.59
+1. Nutrition Only,24,XGBoost (CUDA),79.26,0.8059,0.8599,0.8377,0.7326,0.7936,6.71
+1. Nutrition Only,24,LightGBM,78.97,0.8055,0.8567,0.8464,0.7295,0.7894,4.53
+2. Additives Only,18,Decision Tree,63.32,0.3854,0.023,0.0,0.6269,0.8915,0.32
+2. Additives Only,18,Random Forest,63.73,0.3873,0.0222,0.0,0.631,0.8958,1.74
+2. Additives Only,18,XGBoost (CUDA),63.7,0.3871,0.0222,0.0,0.6309,0.8953,4.06
+2. Additives Only,18,LightGBM,63.69,0.3871,0.0222,0.0,0.6307,0.8953,4.19
+3. Ingredients Only,55,Decision Tree,87.5,0.8481,0.8776,0.7553,0.8419,0.9175,4.93
+3. Ingredients Only,55,Random Forest,91.54,0.8919,0.9264,0.8042,0.896,0.9409,15.24
+3. Ingredients Only,55,XGBoost (CUDA),92.25,0.8965,0.9316,0.7999,0.907,0.9475,9.63
+3. Ingredients Only,55,LightGBM,92.56,0.899,0.9333,0.8009,0.9115,0.9503,10.85
+4. Categories & Meta Only,28,Decision Tree,67.85,0.7294,0.6553,0.9425,0.6152,0.7046,0.41
+4. Categories & Meta Only,28,Random Forest,69.51,0.7489,0.6742,0.9753,0.6246,0.7215,2.25
+4. Categories & Meta Only,28,XGBoost (CUDA),69.47,0.7484,0.6746,0.974,0.6233,0.7216,4.6
+4. Categories & Meta Only,28,LightGBM,69.48,0.7484,0.6741,0.974,0.6234,0.7219,5.53
+5. Nutrition + Additives,42,Decision Tree,84.71,0.8318,0.8383,0.7875,0.807,0.8943,1.24
+5. Nutrition + Additives,42,Random Forest,88.88,0.8768,0.8861,0.8392,0.8613,0.9205,4.76
+5. Nutrition + Additives,42,XGBoost (CUDA),88.8,0.8789,0.8855,0.8522,0.8576,0.9204,6.97
+5. Nutrition + Additives,42,LightGBM,88.72,0.8783,0.8862,0.852,0.8558,0.9194,6.23
+6. Nutrition + Additives + Ingredients,97,Decision Tree,92.13,0.9032,0.9083,0.8502,0.8963,0.9579,6.88
+6. Nutrition + Additives + Ingredients,97,Random Forest,95.11,0.9353,0.9454,0.8834,0.9394,0.973,14.37
+6. Nutrition + Additives + Ingredients,97,XGBoost (CUDA),95.64,0.9417,0.9494,0.894,0.9471,0.9764,12.54
+6. Nutrition + Additives + Ingredients,97,LightGBM,95.82,0.9445,0.9526,0.8996,0.9489,0.977,16.02
+7. Full Package (All 4 Groups),125,Decision Tree,93.56,0.9422,0.9239,0.9787,0.9077,0.9586,0.0
+7. Full Package (All 4 Groups),125,Random Forest,96.37,0.9665,0.962,0.9814,0.9486,0.974,0.0
+7. Full Package (All 4 Groups),125,XGBoost (CUDA),97.08,0.9746,0.9708,0.9917,0.9581,0.9777,0.0
+7. Full Package (All 4 Groups),125,LightGBM,97.26,0.9764,0.973,0.993,0.9606,0.9789,0.0

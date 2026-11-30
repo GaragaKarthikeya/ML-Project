@@ -1,0 +1,144 @@
+{
+    "best_dt_params": {
+        "ccp_alpha": 0.0,
+        "max_depth": 18,
+        "min_samples_leaf": 5
+    },
+    "best_rf_params": {
+        "max_depth": 28,
+        "min_samples_leaf": 1
+    },
+    "pca_n_components_95": 91,
+    "models": {
+        "01. Baseline (Majority Class)": {
+            "file": "01_baseline_majority.joblib",
+            "path": "models/01_baseline_majority.joblib",
+            "scaled_input": false,
+            "xgb_label_offset": 0,
+            "test_macro_f1": 0.1422,
+            "test_accuracy": 39.75,
+            "sparse_input": false
+        },
+        "02. Decision Tree (Tuned)": {
+            "file": "02_decision_tree_tuned.joblib",
+            "path": "models/02_decision_tree_tuned.joblib",
+            "scaled_input": false,
+            "xgb_label_offset": 0,
+            "test_macro_f1": 0.9422,
+            "test_accuracy": 93.56,
+            "sparse_input": false
+        },
+        "03. Random Forest (Tuned)": {
+            "file": "03_random_forest_tuned.joblib",
+            "path": "models/03_random_forest_tuned.joblib",
+            "scaled_input": false,
+            "xgb_label_offset": 0,
+            "test_macro_f1": 0.9665,
+            "test_accuracy": 96.37,
+            "sparse_input": false
+        },
+        "04. Classifier Without PCA (LogReg)": {
+            "file": "04_logreg_no_pca.joblib",
+            "path": "models/04_logreg_no_pca.joblib",
+            "scaled_input": true,
+            "xgb_label_offset": 0,
+            "test_macro_f1": 0.9417,
+            "test_accuracy": 94.25,
+            "sparse_input": false
+        },
+        "05. PCA + Classifier (With PCA)": {
+            "file": "05_pca_logreg_pipeline.joblib",
+            "path": "models/05_pca_logreg_pipeline.joblib",
+            "scaled_input": true,
+            "xgb_label_offset": 0,
+            "test_macro_f1": 0.9246,
+            "test_accuracy": 92.68,
+            "sparse_input": false
+        },
+        "06. AdaBoost": {
+            "file": "06_adaboost.joblib",
+            "path": "models/06_adaboost.joblib",
+            "scaled_input": false,
+            "xgb_label_offset": 0,
+            "test_macro_f1": 0.8405,
+            "test_accuracy": 85.05,
+            "sparse_input": false
+        },
+        "07. Gradient Boosting (sklearn)": {
+            "file": "07_gradient_boosting_sklearn.joblib",
+            "path": "models/07_gradient_boosting_sklearn.joblib",
+            "scaled_input": false,
+            "xgb_label_offset": 0,
+            "test_macro_f1": 0.9564,
+            "test_accuracy": 95.23,
+            "sparse_input": false
+        },
+        "08. XGBoost (NVIDIA CUDA)": {
+            "file": "08_xgboost.joblib",
+            "path": "models/08_xgboost.joblib",
+            "scaled_input": false,
+            "xgb_label_offset": 1,
+            "test_macro_f1": 0.9746,
+            "test_accuracy": 97.08,
+            "sparse_input": false
+        },
+        "09. LightGBM": {
+            "file": "09_lightgbm.joblib",
+            "path": "models/09_lightgbm.joblib",
+            "scaled_input": false,
+            "xgb_label_offset": 0,
+            "test_macro_f1": 0.9764,
+            "test_accuracy": 97.26,
+            "sparse_input": false
+        },
+        "10. CatBoost (NVIDIA GPU)": {
+            "file": "10_catboost.joblib",
+            "path": "models/10_catboost.joblib",
+            "scaled_input": false,
+            "xgb_label_offset": 0,
+            "test_macro_f1": 0.9636,
+            "test_accuracy": 96.13,
+            "sparse_input": false
+        },
+        "11. Soft Voting Ensemble (Bonus)": {
+            "file": "11_soft_voting_ensemble.joblib",
+            "path": "models/11_soft_voting_ensemble.joblib",
+            "scaled_input": false,
+            "xgb_label_offset": 0,
+            "test_macro_f1": 0.9739,
+            "test_accuracy": 96.99,
+            "sparse_input": false
+        },
+        "12. LightGBM (Sparse TF-IDF)": {
+            "file": "12_lightgbm_sparse_tfidf.joblib",
+            "path": "models/12_lightgbm_sparse_tfidf.joblib",
+            "scaled_input": false,
+            "sparse_input": true,
+            "xgb_label_offset": 0,
+            "test_macro_f1": 0.9871,
+            "test_accuracy": 98.54
+        },
+        "13. XGBoost (Sparse TF-IDF)": {
+            "file": "13_xgboost_sparse_tfidf.joblib",
+            "path": "models/13_xgboost_sparse_tfidf.joblib",
+            "scaled_input": false,
+            "sparse_input": true,
+            "xgb_label_offset": 1,
+            "test_macro_f1": 0.985,
+            "test_accuracy": 98.32
+        },
+        "14. LightGBM + XGBoost (Sparse 65/35)": {
+            "file": "12_lightgbm_sparse_tfidf.joblib",
+            "lgb_model": "12. LightGBM (Sparse TF-IDF)",
+            "xgb_model": "13. XGBoost (Sparse TF-IDF)",
+            "lgb_weight": 0.65,
+            "path": "models/12_lightgbm_sparse_tfidf.joblib",
+            "scaled_input": false,
+            "sparse_input": true,
+            "sparse_tree_blend": true,
+            "xgb_label_offset": 0,
+            "test_macro_f1": 0.9868,
+            "test_accuracy": 98.52
+        }
+    }
+}

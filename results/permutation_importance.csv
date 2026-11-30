@@ -1,0 +1,126 @@
+Feature,Group,MacroF1_Drop_Mean,MacroF1_Drop_Std
+has_flavoring,Ingredients Text,0.03599,0.00039
+cat_svd_8,Categories & Market,0.03412,0.00168
+has_cosmetic_additive,Additives & E-Nums,0.01607,3e-05
+cat_svd_9,Categories & Market,0.0113,0.00045
+ingredients_n,Ingredients Text,0.01123,0.00031
+ing_svd_3,Ingredients Text,0.0106,0.00041
+has_sweetener_syrup,Ingredients Text,0.0096,0.00032
+ing_svd_2,Ingredients Text,0.00604,0.00054
+ing_svd_0,Ingredients Text,0.00565,7e-05
+has_emulsifier_gum,Ingredients Text,0.00446,0.00039
+cat_svd_0,Categories & Market,0.00413,0.00046
+cat_svd_17,Categories & Market,0.00398,0.00021
+ing_svd_17,Ingredients Text,0.00323,0.0002
+ing_comma_count,Ingredients Text,0.0028,0.00043
+ing_char_len,Ingredients Text,0.00265,0.00022
+cat_svd_6,Categories & Market,0.00241,0.00019
+cat_svd_21,Categories & Market,0.00233,0.00038
+add_svd_3,Additives & E-Nums,0.00216,0.0001
+salt_100g,Nutrition & Ratios,0.00214,0.00029
+has_protein_isolate,Ingredients Text,0.00187,0.00012
+ing_svd_14,Ingredients Text,0.0017,0.00045
+add_svd_9,Additives & E-Nums,0.00154,0.00019
+cat_count,Categories & Market,0.00127,9e-05
+ing_svd_18,Ingredients Text,0.00119,0.00033
+cat_svd_10,Categories & Market,0.00119,0.00045
+ing_svd_22,Ingredients Text,0.00113,0.00019
+ing_svd_7,Ingredients Text,0.00099,0.00021
+cat_svd_3,Categories & Market,0.00093,0.00018
+cat_svd_20,Categories & Market,0.00088,0.00011
+ing_svd_5,Ingredients Text,0.00085,0.00026
+is_us_market,Categories & Market,0.0008,6e-05
+ing_svd_33,Ingredients Text,0.0008,8e-05
+ing_svd_23,Ingredients Text,0.00073,0.00029
+has_refined_oil,Ingredients Text,0.00071,0.00013
+ing_svd_6,Ingredients Text,0.00067,0.0001
+add_svd_5,Additives & E-Nums,0.00065,2e-05
+ing_svd_25,Ingredients Text,0.00063,0.00022
+cat_svd_7,Categories & Market,0.00062,0.00013
+ing_svd_1,Ingredients Text,0.00061,0.0002
+ing_svd_28,Ingredients Text,0.00059,0.00016
+ing_svd_21,Ingredients Text,0.00058,6e-05
+cat_svd_1,Categories & Market,0.00056,0.00029
+ing_svd_10,Ingredients Text,0.00054,0.00011
+cat_svd_2,Categories & Market,0.00053,0.00014
+cat_svd_4,Categories & Market,0.00051,2e-05
+cat_svd_15,Categories & Market,0.00051,0.00015
+add_svd_10,Additives & E-Nums,0.00049,9e-05
+carbohydrates_100g,Nutrition & Ratios,0.00049,9e-05
+ing_svd_27,Ingredients Text,0.00049,0.00013
+ing_svd_30,Ingredients Text,0.00048,3e-05
+ing_svd_29,Ingredients Text,0.00046,4e-05
+ing_svd_43,Ingredients Text,0.00045,0.00015
+ing_svd_4,Ingredients Text,0.00044,7e-05
+ing_svd_20,Ingredients Text,0.00043,0.00012
+ing_svd_9,Ingredients Text,0.00041,9e-05
+add_svd_4,Additives & E-Nums,0.0004,0.00018
+add_svd_13,Additives & E-Nums,0.00039,7e-05
+add_svd_1,Additives & E-Nums,0.00039,0.00025
+ing_svd_44,Ingredients Text,0.00038,0.00012
+sodium_100g,Nutrition & Ratios,0.00037,0.00015
+protein_to_energy_ratio,Nutrition & Ratios,0.00036,0.00011
+add_svd_14,Additives & E-Nums,0.00034,8e-05
+ing_svd_38,Ingredients Text,0.00033,0.00019
+ing_svd_12,Ingredients Text,0.00032,0.00014
+ing_svd_36,Ingredients Text,0.00031,2e-05
+fiber_100g,Nutrition & Ratios,0.00029,5e-05
+add_svd_6,Additives & E-Nums,0.00029,0.00012
+ing_svd_26,Ingredients Text,0.00028,0.00012
+has_preservative_color,Ingredients Text,0.00028,7e-05
+add_svd_11,Additives & E-Nums,0.00027,6e-05
+energy_kcal_100g,Nutrition & Ratios,0.00026,0.00026
+add_svd_2,Additives & E-Nums,0.00026,7e-05
+cat_svd_13,Categories & Market,0.00025,0.00025
+ing_svd_24,Ingredients Text,0.00025,0.0001
+cat_svd_22,Categories & Market,0.00025,6e-05
+ing_svd_13,Ingredients Text,0.00024,1e-05
+add_svd_12,Additives & E-Nums,0.00023,5e-05
+add_svd_0,Additives & E-Nums,0.00023,1e-05
+ing_svd_35,Ingredients Text,0.00023,0.00016
+ing_svd_15,Ingredients Text,0.00023,3e-05
+ing_svd_34,Ingredients Text,0.00022,0.0001
+ing_svd_32,Ingredients Text,0.0002,1e-05
+fiber_to_carb_ratio,Nutrition & Ratios,0.0002,0.00012
+miss_energy_kcal_100g,Nutrition & Ratios,0.00019,5e-05
+ing_svd_40,Ingredients Text,0.00019,7e-05
+proteins_100g,Nutrition & Ratios,0.00018,0.00019
+ing_svd_41,Ingredients Text,0.00017,4e-05
+fat_100g,Nutrition & Ratios,0.00017,0.00032
+ing_svd_31,Ingredients Text,0.00017,0.00015
+cat_svd_16,Categories & Market,0.00015,0.00011
+ing_svd_11,Ingredients Text,0.00014,5e-05
+ing_svd_16,Ingredients Text,0.00014,0.00014
+ing_svd_37,Ingredients Text,0.00013,6e-05
+ing_svd_39,Ingredients Text,0.00013,1e-05
+macro_cal_diff,Nutrition & Ratios,0.00012,5e-05
+add_svd_8,Additives & E-Nums,9e-05,5e-05
+cat_svd_19,Categories & Market,9e-05,7e-05
+ing_svd_19,Ingredients Text,8e-05,5e-05
+saturated_fat_100g,Nutrition & Ratios,8e-05,0.00017
+ing_svd_42,Ingredients Text,7e-05,0.0001
+additives_n,Additives & E-Nums,5e-05,8e-05
+cat_svd_24,Categories & Market,4e-05,9e-05
+cat_svd_18,Categories & Market,4e-05,4e-05
+miss_fiber_100g,Nutrition & Ratios,4e-05,3e-05
+add_svd_7,Additives & E-Nums,3e-05,4e-05
+miss_sugars_100g,Nutrition & Ratios,3e-05,2e-05
+ing_svd_8,Ingredients Text,2e-05,7e-05
+sugars_100g,Nutrition & Ratios,1e-05,8e-05
+miss_salt_100g,Nutrition & Ratios,1e-05,3e-05
+cat_svd_11,Categories & Market,1e-05,0.0002
+cat_svd_12,Categories & Market,1e-05,0.00014
+miss_fat_100g,Nutrition & Ratios,0.0,0.0
+miss_ingredients_n,Ingredients Text,0.0,0.0
+miss_carbohydrates_100g,Nutrition & Ratios,0.0,0.0
+sugar_to_carb_ratio,Nutrition & Ratios,0.0,4e-05
+miss_proteins_100g,Nutrition & Ratios,0.0,0.0
+has_additives,Additives & E-Nums,0.0,0.0
+is_fr_market,Categories & Market,0.0,0.0
+cat_svd_14,Categories & Market,0.0,0.00022
+is_high_sodium,Nutrition & Ratios,0.0,0.0
+miss_saturated_fat_100g,Nutrition & Ratios,-1e-05,1e-05
+is_high_sugar,Nutrition & Ratios,-1e-05,2e-05
+cat_svd_23,Categories & Market,-2e-05,0.0001
+sat_fat_to_fat_ratio,Nutrition & Ratios,-0.00018,0.00016
+cat_svd_5,Categories & Market,-0.00023,0.00013

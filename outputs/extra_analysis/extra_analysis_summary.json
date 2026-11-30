@@ -1,0 +1,107 @@
+{
+    "activities_completed": [
+        "A: Feature Analysis & Ablation Studies",
+        "E: Error Analysis",
+        "F: Model Interpretability, Explainability & 2D Visualization"
+    ],
+    "lightgbm_test_errors": 771,
+    "lightgbm_test_total": 28173,
+    "consensus_errors_top3_models": 639,
+    "consensus_errors_all5_models": 515,
+    "mean_confidence_correct": 0.9869,
+    "mean_confidence_wrong": 0.8179,
+    "top_10_permutation_features": [
+        {
+            "Feature": "has_flavoring",
+            "Group": "Ingredients Text",
+            "MacroF1_Drop_Mean": 0.03599,
+            "MacroF1_Drop_Std": 0.00039
+        },
+        {
+            "Feature": "cat_svd_8",
+            "Group": "Categories & Market",
+            "MacroF1_Drop_Mean": 0.03412,
+            "MacroF1_Drop_Std": 0.00168
+        },
+        {
+            "Feature": "has_cosmetic_additive",
+            "Group": "Additives & E-Nums",
+            "MacroF1_Drop_Mean": 0.01607,
+            "MacroF1_Drop_Std": 3e-05
+        },
+        {
+            "Feature": "cat_svd_9",
+            "Group": "Categories & Market",
+            "MacroF1_Drop_Mean": 0.0113,
+            "MacroF1_Drop_Std": 0.00045
+        },
+        {
+            "Feature": "ingredients_n",
+            "Group": "Ingredients Text",
+            "MacroF1_Drop_Mean": 0.01123,
+            "MacroF1_Drop_Std": 0.00031
+        },
+        {
+            "Feature": "ing_svd_3",
+            "Group": "Ingredients Text",
+            "MacroF1_Drop_Mean": 0.0106,
+            "MacroF1_Drop_Std": 0.00041
+        },
+        {
+            "Feature": "has_sweetener_syrup",
+            "Group": "Ingredients Text",
+            "MacroF1_Drop_Mean": 0.0096,
+            "MacroF1_Drop_Std": 0.00032
+        },
+        {
+            "Feature": "ing_svd_2",
+            "Group": "Ingredients Text",
+            "MacroF1_Drop_Mean": 0.00604,
+            "MacroF1_Drop_Std": 0.00054
+        },
+        {
+            "Feature": "ing_svd_0",
+            "Group": "Ingredients Text",
+            "MacroF1_Drop_Mean": 0.00565,
+            "MacroF1_Drop_Std": 7e-05
+        },
+        {
+            "Feature": "has_emulsifier_gum",
+            "Group": "Ingredients Text",
+            "MacroF1_Drop_Mean": 0.00446,
+            "MacroF1_Drop_Std": 0.00039
+        }
+    ],
+    "top_5_error_pairs": [
+        {
+            "Error_Transition": "NOVA 4 -> Pred 3",
+            "LightGBM_Count": 216,
+            "XGBoost_Count": 223,
+            "RandomForest_Count": 269
+        },
+        {
+            "Error_Transition": "NOVA 3 -> Pred 4",
+            "LightGBM_Count": 188,
+            "XGBoost_Count": 201,
+            "RandomForest_Count": 230
+        },
+        {
+            "Error_Transition": "NOVA 1 -> Pred 3",
+            "LightGBM_Count": 167,
+            "XGBoost_Count": 180,
+            "RandomForest_Count": 253
+        },
+        {
+            "Error_Transition": "NOVA 3 -> Pred 1",
+            "LightGBM_Count": 120,
+            "XGBoost_Count": 129,
+            "RandomForest_Count": 139
+        },
+        {
+            "Error_Transition": "NOVA 1 -> Pred 4",
+            "LightGBM_Count": 30,
+            "XGBoost_Count": 32,
+            "RandomForest_Count": 43
+        }
+    ]
+}

@@ -1,0 +1,57 @@
+Model,NOVA_Group,Precision,Recall,F1_Score,Support
+01. Baseline (Majority Class),1,0.0,0.0,0.0,6540
+01. Baseline (Majority Class),2,0.0,0.0,0.0,1633
+01. Baseline (Majority Class),3,0.0,0.0,0.0,8800
+01. Baseline (Majority Class),4,0.3975,1.0,0.5689,11200
+02. Decision Tree (Tuned),1,0.9294,0.9185,0.9239,6540
+02. Decision Tree (Tuned),2,0.9857,0.9718,0.9787,1633
+02. Decision Tree (Tuned),3,0.8962,0.9195,0.9077,8800
+02. Decision Tree (Tuned),4,0.9641,0.953,0.9586,11200
+03. Random Forest (Tuned),1,0.9697,0.9544,0.962,6540
+03. Random Forest (Tuned),2,0.9919,0.9712,0.9814,1633
+03. Random Forest (Tuned),3,0.9397,0.9577,0.9486,8800
+03. Random Forest (Tuned),4,0.9754,0.9726,0.974,11200
+04. Classifier Without PCA (LogReg),1,0.9288,0.9479,0.9382,6540
+04. Classifier Without PCA (LogReg),2,0.974,0.9179,0.9451,1633
+04. Classifier Without PCA (LogReg),3,0.9165,0.9307,0.9235,8800
+04. Classifier Without PCA (LogReg),4,0.9674,0.9522,0.9598,11200
+05. PCA + Classifier (With PCA),1,0.9088,0.9252,0.917,6540
+05. PCA + Classifier (With PCA),2,0.9699,0.8885,0.9275,1633
+05. PCA + Classifier (With PCA),3,0.8907,0.9116,0.901,8800
+05. PCA + Classifier (With PCA),4,0.9612,0.9452,0.9531,11200
+06. AdaBoost,1,0.839,0.787,0.8121,6540
+06. AdaBoost,2,0.9906,0.7073,0.8253,1633
+06. AdaBoost,3,0.7358,0.9113,0.8142,8800
+06. AdaBoost,4,0.9666,0.8607,0.9106,11200
+07. Gradient Boosting (sklearn),1,0.9525,0.9471,0.9498,6540
+07. Gradient Boosting (sklearn),2,0.9869,0.9675,0.9771,1633
+07. Gradient Boosting (sklearn),3,0.9248,0.9405,0.9326,8800
+07. Gradient Boosting (sklearn),4,0.9694,0.9625,0.9659,11200
+08. XGBoost (NVIDIA CUDA),1,0.9744,0.9671,0.9708,6540
+08. XGBoost (NVIDIA CUDA),2,0.9908,0.9927,0.9917,1633
+08. XGBoost (NVIDIA CUDA),3,0.954,0.9623,0.9581,8800
+08. XGBoost (NVIDIA CUDA),4,0.9791,0.9764,0.9777,11200
+09. LightGBM,1,0.9766,0.9694,0.973,6540
+09. LightGBM,2,0.9915,0.9945,0.993,1633
+09. LightGBM,3,0.9564,0.9649,0.9606,8800
+09. LightGBM,4,0.9805,0.9774,0.9789,11200
+10. CatBoost (NVIDIA GPU),1,0.9597,0.9602,0.96,6540
+10. CatBoost (NVIDIA GPU),2,0.9856,0.9669,0.9762,1633
+10. CatBoost (NVIDIA GPU),3,0.9412,0.9507,0.9459,8800
+10. CatBoost (NVIDIA GPU),4,0.975,0.9696,0.9722,11200
+11. Soft Voting Ensemble (Bonus),1,0.9735,0.9668,0.9702,6540
+11. Soft Voting Ensemble (Bonus),2,0.992,0.9908,0.9914,1633
+11. Soft Voting Ensemble (Bonus),3,0.9516,0.962,0.9568,8800
+11. Soft Voting Ensemble (Bonus),4,0.9793,0.9749,0.9771,11200
+12. LightGBM (Sparse TF-IDF),1,0.9887,0.98,0.9843,6540
+12. LightGBM (Sparse TF-IDF),2,0.9921,0.9982,0.9951,1633
+12. LightGBM (Sparse TF-IDF),3,0.9779,0.9818,0.9799,8800
+12. LightGBM (Sparse TF-IDF),4,0.9884,0.9896,0.989,11200
+13. XGBoost (Sparse TF-IDF),1,0.9872,0.9791,0.9831,6540
+13. XGBoost (Sparse TF-IDF),2,0.9885,0.9982,0.9933,1633
+13. XGBoost (Sparse TF-IDF),3,0.9751,0.9786,0.9769,8800
+13. XGBoost (Sparse TF-IDF),4,0.9866,0.9871,0.9869,11200
+14. LightGBM + XGBoost (Sparse 65/35),1,0.9886,0.9798,0.9842,6540
+14. LightGBM + XGBoost (Sparse 65/35),2,0.9909,0.9982,0.9945,1633
+14. LightGBM + XGBoost (Sparse 65/35),3,0.9779,0.9816,0.9798,8800
+14. LightGBM + XGBoost (Sparse 65/35),4,0.9881,0.9893,0.9887,11200

@@ -1,0 +1,15 @@
+Model,Val Accuracy Mean (%),Val Accuracy Std,Val Macro F1 Mean,Val Macro F1 Std,Val Weighted F1 Mean
+01. Baseline (Majority Class),39.75,0.0,0.1422,0.0,0.2262
+02. Decision Tree (Tuned),93.13,0.58,0.9381,0.005,0.9314
+03. Random Forest (Tuned),95.92,0.09,0.9642,0.0008,0.9592
+04. Classifier Without PCA (LogReg),94.08,0.33,0.9456,0.0034,0.9409
+05. PCA + Classifier (With PCA),92.37,0.9,0.9287,0.0074,0.9238
+06. AdaBoost,85.46,2.77,0.8523,0.0273,0.8554
+07. Gradient Boosting (sklearn),94.78,0.19,0.9538,0.0018,0.9478
+08. XGBoost (NVIDIA CUDA),96.75,0.12,0.9717,0.0009,0.9675
+09. LightGBM,96.88,0.17,0.9731,0.0013,0.9688
+10. CatBoost (NVIDIA GPU),95.68,0.07,0.9618,0.0009,0.9568
+11. Soft Voting Ensemble (Bonus),96.56,0.11,0.9702,0.0009,0.9656
+12. LightGBM (Sparse TF-IDF),98.31,0.12,0.9854,0.0012,0.9831
+13. XGBoost (Sparse TF-IDF),98.04,0.13,0.983,0.0014,0.9804
+14. LightGBM + XGBoost (Sparse 65/35),98.27,0.12,0.985,0.0013,0.9827
