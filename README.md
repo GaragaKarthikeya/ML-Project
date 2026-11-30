@@ -25,7 +25,6 @@ Full 14-model non-neural metrics and per-class precision/recall/F1 are recorded 
 ## Dataset Provenance
 
 - **Source:** Open Food Facts (`openfoodfacts-mongodbdump`, 4,950,000 scanned documents)
-- **Download Date:** 22 November 2026
 - **Licence:** Open Database License (**ODbL v1.0**) — [https://world.openfoodfacts.org](https://world.openfoodfacts.org)
 - **Final Cleaned Dataset:** `140,864` unique products (`112,691` Train / `28,173` Test; `G1=32,700`, `G2=8,164`, `G3=44,000`, `G4=56,000`) split via group-aware `StratifiedGroupKFold(n_splits=5)` on normalized `product_name` and distinctive `ingredients_text` (`0` overlapping product groups between train and test). `nutriscore_grade` is excluded to prevent indirect label leakage.
 
