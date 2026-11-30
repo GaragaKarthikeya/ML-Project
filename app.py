@@ -244,7 +244,7 @@ with st.sidebar.expander("ℹ️ About Data & Split"):
 st.title("🥗 How Processed Is This Food? (NOVA Classifier)")
 st.markdown(
     "Enter any packaged food's **nutrition facts** and **ingredients** to predict its **NOVA processing group (1–4)** "
-    "and inspect our **16-model benchmark & analysis**."
+    f"and inspect our **{len(tables['test_res'])}-model benchmark & analysis**."
 )
 
 tab1, tab2, tab3, tab4 = st.tabs([
