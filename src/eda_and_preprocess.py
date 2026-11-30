@@ -1,10 +1,10 @@
 """
 eda_and_preprocess.py
 ---------------------
-Step 3 (Final Unified Pipeline):
-1. Uses the 58,676-row cleaned dataset (nova_cleaned_final.csv) with 4,773 NOVA-2 items
-   and macro-consistency checks (no nutriscore_grade target proxy).
-2. Exploratory Data Analysis (EDA) & 4 high-resolution plots.
+Step 3 (Unified Pipeline):
+1. Loads the cleaned, macro-consistent dataset (nova_cleaned_final.csv, excluding
+   the downstream nutriscore_grade proxy).
+2. Exploratory Data Analysis (EDA) & 4 high-resolution plots in outputs/figures/eda/.
 3. Group-Aware 80/20 Split (StratifiedGroupKFold) preventing identical product names
    or long ingredient lists from leaking across train and test.
 4. Zero-Leakage Median Imputation + Missingness Indicators + Nutrition Ratios.
@@ -44,10 +44,10 @@ os.makedirs(PREPROC_DIR, exist_ok=True)
 os.makedirs(EDA_DIR, exist_ok=True)
 
 print("=" * 74)
-print("  STEP 3 (FINAL): 58.6K CLEANED DATA + GROUP-AWARE MULTIMODAL PREPROCESSING")
+print("  STEP 3: CLEANED DATA EDA & GROUP-AWARE MULTIMODAL PREPROCESSING")
 print("=" * 74)
 
-# 1. Load Cleaned 58,676-Row Dataset
+# 1. Load Cleaned Dataset
 df = pd.read_csv(DATASET_PATH, dtype={"code": str})
 print(f"Loaded dataset: {df.shape[0]:,} rows, {df.shape[1]} columns")
 print("Class counts:\n", df['nova_group'].value_counts().sort_index(), "\n")
@@ -58,10 +58,11 @@ colors = ['#2ecc71', '#3498db', '#f39c12', '#e74c3c']
 plt.figure(figsize=(8, 5))
 counts = df['nova_group'].value_counts().sort_index()
 bars = plt.bar([f"NOVA {k}" for k in counts.index], counts.values, color=colors, edgecolor='black', alpha=0.85)
+label_offset = max(counts.values) * 0.015
 for bar in bars:
     yval = bar.get_height()
-    plt.text(bar.get_x() + bar.get_width()/2.0, yval + 300, f"{yval:,} ({yval/len(df)*100:.1f}%)", ha='center', va='bottom', fontweight='bold')
-plt.title("Class Distribution across NOVA Groups (58,676 Cleaned Products)", fontsize=13, fontweight='bold', pad=15)
+    plt.text(bar.get_x() + bar.get_width()/2.0, yval + label_offset, f"{int(yval):,} ({yval/len(df)*100:.1f}%)", ha='center', va='bottom', fontweight='bold')
+plt.title(f"Class Distribution across NOVA Groups ({len(df):,} Cleaned Products)", fontsize=13, fontweight='bold', pad=15)
 plt.xlabel("NOVA Group", fontweight='bold')
 plt.ylabel("Number of Food Products", fontweight='bold')
 plt.ylim(0, max(counts.values) * 1.15)
@@ -72,12 +73,13 @@ plt.close()
 plt.figure(figsize=(10, 6))
 missing = (df.isnull().sum() / len(df) * 100).sort_values(ascending=False)
 missing = missing[missing > 0]
-sns.barplot(x=missing.values, y=missing.index, hue=missing.index, palette="mako", legend=False)
-for i, v in enumerate(missing.values):
-    plt.text(v + 0.5, i, f"{v:.1f}%", va='center', fontweight='bold')
+if len(missing) > 0:
+    sns.barplot(x=missing.values, y=missing.index, hue=missing.index, palette="mako", legend=False)
+    for i, v in enumerate(missing.values):
+        plt.text(v + 0.5, i, f"{v:.1f}%", va='center', fontweight='bold')
+    plt.xlim(0, max(missing.values) * 1.15)
 plt.title("Missing Value Rate per Column (%)", fontsize=14, fontweight='bold', pad=15)
 plt.xlabel("Missing Percentage (%)", fontweight='bold')
-plt.xlim(0, max(missing.values) * 1.15)
 plt.tight_layout()
 plt.savefig(os.path.join(EDA_DIR, "2_missing_values.png"), dpi=300)
 plt.close()
@@ -112,7 +114,7 @@ for idx, (col, label) in enumerate(nutrients_to_plot):
 plt.tight_layout()
 plt.savefig(os.path.join(EDA_DIR, "4_nutrients_by_nova.png"), dpi=300)
 plt.close()
-print(" -> Saved 4 EDA plots to dataset/eda_plots/")
+print(" -> Saved 4 EDA plots to outputs/figures/eda/")
 
 # 3. Group-Aware 80/20 Split (Preventing duplicate/variant product leakage)
 def norm_txt(s):
@@ -353,7 +355,7 @@ with open(os.path.join(OUTPUT_DIR, "preprocessing_metadata.json"), "w") as f:
     json.dump(meta, f, indent=4)
 
 print("=" * 74)
-print("  STEP 3 COMPLETE: 58.6K GROUP-AWARE FEATURES SAVED!")
+print(f"  STEP 3 COMPLETE: {len(df):,} GROUP-AWARE FEATURES SAVED!")
 print("=" * 74)
 print(f"Train shape : {X_train_full.shape} | Test shape: {X_test_full.shape}")
 print(f"Feature groups -> Nutrition: {len(nutrition_cols)}, Additives: {len(additives_cols)}, "

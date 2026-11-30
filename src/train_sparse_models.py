@@ -2,10 +2,11 @@
 train_sparse_models.py
 ----------------------
 Trains, cross-validates (5-fold StratifiedGroupKFold on train), evaluates on the
-held-out 11,736-item test set, and serializes the richer 6,933-feature sparse
-TF-IDF + domain flag models:
-  - 13. LightGBM (Sparse TF-IDF)
-  - 14. XGBoost (Sparse TF-IDF)
+held-out test set, and serializes the 6,976-feature sparse TF-IDF + domain
+flag models (non-neural):
+  - 12. LightGBM (Sparse TF-IDF)
+  - 13. XGBoost (Sparse TF-IDF)
+  - 14. LightGBM + XGBoost (Sparse 65/35)
 
 Updates model_registry.json, benchmark_test_results.csv,
 benchmark_validation_results.csv, per_class_metrics.csv, and
@@ -56,7 +57,7 @@ PLOT_DIR = os.path.join(BASE_DIR, "outputs", "figures", "models")
 
 
 def make_sparse_ct() -> ColumnTransformer:
-    """Create the untrained 6,933-feature sparse TF-IDF + domain preprocessor."""
+    """Create the untrained sparse TF-IDF + domain preprocessor."""
     return ColumnTransformer([
         ("num", Pipeline([
             ("imp", SimpleImputer(strategy="median", add_indicator=True)),
@@ -126,7 +127,7 @@ def upsert_rows(csv_path: str, key_col: str, keys_to_replace: set[str], new_rows
 
 def main():
     print("=" * 78)
-    print("  SPARSE TF-IDF + DOMAIN PIPELINE (MODELS 13 & 14)")
+    print("  SPARSE TF-IDF + DOMAIN PIPELINE (MODELS 12, 13 & 14)")
     print("=" * 78)
 
     df = pd.read_csv(os.path.join(DATA_DIR, "nova_cleaned_final.csv"), dtype={"code": str})
