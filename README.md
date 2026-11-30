@@ -51,8 +51,7 @@ Project/
 │   ├── extra_analysis.py               # Step 5: Activity A (Ablation), E (Error/Noise Audit), F (Interpretability & 2D map)
 │   ├── train_sparse_models.py          # Step 6: 6,976-feature Sparse TF-IDF + Domain GBDTs & 65/35 Blend (Models 12–14)
 │   ├── inference_pipeline.py           # Shared zero-drift preprocessing & inference engine (dense SVD + sparse GBDT)
-│   ├── generate_latex_report.py        # Generates docs/latex_report/main.tex + copies all figures to images/
-│   └── models/                         # Standalone per-model .py training scripts (decision_tree.py, lightgbm_sparse.py, ...)
+│   └── generate_latex_report.py        # Generates docs/latex_report/main.tex + copies all figures to images/
 ├── dataset/
 │   ├── raw/                            # Raw Open Food Facts MongoDB dump (user-supplied)
 │   └── processed/                      # Cleaned CSVs, train/test splits, metadata JSONs

@@ -340,6 +340,17 @@ def main():
     with open(reg_path, "w", encoding="utf-8") as f:
         json.dump(reg, f, indent=4)
 
+    cm_json_path = os.path.join(BENCH_DIR, "confusion_matrices.json")
+    cm_dict = {}
+    if os.path.exists(cm_json_path):
+        with open(cm_json_path, "r", encoding="utf-8") as f:
+            cm_dict = json.load(f)
+    cm_dict[LGB_NAME] = confusion_matrix(y_te, np.argmax(probs_cache[LGB_NAME], axis=1) + 1, labels=[1, 2, 3, 4]).tolist()
+    cm_dict[XGB_NAME] = confusion_matrix(y_te, np.argmax(probs_cache[XGB_NAME], axis=1) + 1, labels=[1, 2, 3, 4]).tolist()
+    cm_dict[BLEND_NAME] = confusion_matrix(y_te, preds_b, labels=[1, 2, 3, 4]).tolist()
+    with open(cm_json_path, "w", encoding="utf-8") as f:
+        json.dump(cm_dict, f, indent=4)
+
     if best_preds is not None:
         b_name, b_y_pred, b_acc, b_mf1 = best_preds
         cm = confusion_matrix(y_te, b_y_pred, labels=[1, 2, 3, 4])

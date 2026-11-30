@@ -2,8 +2,8 @@
 app.py
 ------
 Interactive Streamlit User Interface for the NOVA Food Processing Classifier.
-Integrates directly with the saved 12-model ML pipeline (models/*.joblib)
-and train-fitted preprocessing transformers (dataset/*.joblib).
+Integrates directly with the saved 14-model non-neural ML pipeline (models/*.joblib)
+and train-fitted preprocessing transformers (models/preprocessors/*.joblib).
 
 Run:
     streamlit run E:/ML/Project/app.py
@@ -577,7 +577,7 @@ with tab3:
         st.plotly_chart(fig_eff, width="stretch")
 
     st.subheader("Per-Class Precision, Recall & F1 (Champion Default)")
-    cls_options = list(reversed(list(predictor.registry.keys()))) + ["All Models"]
+    cls_options = merged_bench["Model"].tolist() + ["All Models"]
     cls_filter = st.selectbox("Inspect Model", cls_options, index=0)
     pc_df = tables["per_cls"] if cls_filter == "All Models" else tables["per_cls"][tables["per_cls"]["Model"] == cls_filter]
     st.dataframe(pc_df, width="stretch", hide_index=True)
@@ -589,7 +589,7 @@ with tab3:
             st.image(os.path.join(PLOT_DIR, "pca_scree_plot.png"), caption=f"PCA Explained Variance ({tables['pca_n95']} comps >= 95%)", width="stretch")
             st.image(os.path.join(PLOT_DIR, "dt_tuning_justification.png"), caption="Decision Tree Depth & Pruning Tuning", width="stretch")
         with p2:
-            st.image(os.path.join(PLOT_DIR, "all_models_confusion_matrices.png"), caption="Confusion Matrices Across All 12 Base Models", width="stretch")
+            st.image(os.path.join(PLOT_DIR, "all_models_confusion_matrices.png"), caption=f"Confusion Matrices Across All {len(tables['test_res']) - 3} Base Dense Models", width="stretch")
 
 # ==============================================================================
 # TAB 4: EXTRA ANALYSIS & INSIGHTS (STEP 5)
