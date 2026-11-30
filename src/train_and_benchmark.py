@@ -135,7 +135,7 @@ for alpha_val in [0.0, 0.0002, 0.0005]:
     plt.plot(sub["param_max_depth"], sub["mean_test_score"], marker='o', label=f"ccp_alpha={alpha_val}")
 plt.title("Decision Tree Tuning: Max Depth & Pruning (ccp_alpha) Justification", fontsize=12, fontweight='bold')
 plt.xlabel("Max Tree Depth", fontweight='bold')
-plt.ylabel("5-Fold CV Macro-F1", fontweight='bold')
+plt.ylabel(f"{cv_tune.n_splits}-Fold CV Macro-F1", fontweight='bold')
 plt.legend(title="Pruning Alpha")
 plt.tight_layout()
 plt.savefig(os.path.join(PLOT_DIR, "dt_tuning_justification.png"), dpi=300)
@@ -217,7 +217,7 @@ models = {
     },
     "08. XGBoost (NVIDIA CUDA)": {
         "file": "08_xgboost.joblib",
-        "model": xgb.XGBClassifier(n_estimators=400, learning_rate=0.06, max_depth=8, subsample=0.85, colsample_bytree=0.85, tree_method="hist", device="cuda", random_state=42, eval_metric="mlogloss"),
+        "model": xgb.XGBClassifier(n_estimators=400, learning_rate=0.06, max_depth=8, subsample=0.85, colsample_bytree=0.85, tree_method="hist", device="cpu", random_state=42, eval_metric="mlogloss"),
         "scaled": False,
         "is_xgb": True
     },
@@ -228,7 +228,7 @@ models = {
     },
     "10. CatBoost (NVIDIA GPU)": {
         "file": "10_catboost.joblib",
-        "model": CatBoostClassifier(iterations=500, learning_rate=0.08, depth=7, task_type="GPU", devices="0", gpu_ram_part=0.4, allow_writing_files=False, verbose=0, random_seed=42),
+        "model": CatBoostClassifier(iterations=500, learning_rate=0.08, depth=7, task_type="CPU", allow_writing_files=False, verbose=0, random_seed=42),
         "scaled": False
     },
     "11. Soft Voting Ensemble (Bonus)": {

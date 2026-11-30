@@ -15,7 +15,7 @@ def build_model():
         subsample=0.85,
         colsample_bytree=0.85,
         tree_method="hist",
-        device="cuda",
+        device="cpu",
         random_state=42,
         eval_metric="mlogloss",
     )

@@ -285,7 +285,7 @@ def build_latex_report():
 \fancyhf{{}}
 \lhead{{\small\color{{slate}} ML Project: Prediction of NOVA Food Processing Group (1--4) | Open Food Facts}}
 \rhead{{\small\color{{slate}} Technical Report}}
-\lfoot{{\small\color{{slate}} Zero-Leakage Group-Aware 80/20 Split ($N_{{\text{{train}}}}={n_train:,}$, $N_{{\text{{test}}}}={n_test:,}$)}}
+\lfoot{{\small\color{{slate}} Group-Aware 80/20 Split ($N_{{\text{{train}}}}={n_train:,}$, $N_{{\text{{test}}}}={n_test:,}$)}}
 \rfoot{{\small\color{{slate}} Page \thepage}}
 \renewcommand{{\headrulewidth}}{{0.4pt}}
 \renewcommand{{\footrulewidth}}{{0.4pt}}
@@ -314,14 +314,14 @@ def build_latex_report():
 \footnotesize Champion Test Accuracy &
 \footnotesize Champion Test Macro-F1 &
 \footnotesize One-vs-Rest ROC-AUC &
-\footnotesize Verified Products ({len(merged)} Non-Neural Models) \\
+\footnotesize Products ({len(merged)} Non-Neural Models) \\
 \hline
 \end{{tabularx}}
 \end{{center}}
 
 \vspace{{4pt}}
 \noindent\textbf{{Executive Summary:}}
-We classify packaged foods into NOVA processing groups (1 = Unprocessed/Minimally Processed, 2 = Culinary Ingredients, 3 = Processed Foods, 4 = Ultra-Processed) using only package-printed inputs across {len(merged)} non-neural models on a leak-free {n_train:,}/{n_test:,} split. Our champion \textbf{{{tex_esc(champ_name)}}} achieves \textbf{{{champ_acc:.2f}\% accuracy}} ($\approx${champ_errs:,} errors), \textbf{{{champ_f1:.4f} Macro-F1}}, \textbf{{{champ_adj:.2f}\% adjacent ($\pm 1$) accuracy}}, and \textbf{{{champ_sev:.2f}\% severe ($1\leftrightarrow 4$) error}}.
+We classify packaged foods into four NOVA groups: unprocessed or minimally processed foods (1), culinary ingredients (2), processed foods (3), and ultra-processed foods (4). We evaluated {len(merged)} non-neural models on a group-aware split with {n_train:,} training and {n_test:,} test products. \textbf{{{tex_esc(champ_name)}}} achieves \textbf{{{champ_acc:.2f}\% test accuracy}} ({champ_errs:,} errors) and \textbf{{{champ_f1:.4f} macro-F1}}. Its adjacent accuracy is {champ_adj:.2f}\%, and its severe error rate is {champ_sev:.2f}\%.
 
 % ============================================================================
 % SECTION 1
@@ -330,14 +330,14 @@ We classify packaged foods into NOVA processing groups (1 = Unprocessed/Minimall
 \begin{{itemize}}[leftmargin=*,nosep]
     \item \textbf{{Source, Licence \& Citation:}} Public \textbf{{Open Food Facts}} MongoDB BSON archive (94.74\,GB, downloaded \textbf{{22 Nov 2026}}) under \textbf{{ODbL v1.0}}.\\
     \textit{{Citation: Open Food Facts contributors (2026). Open Food Facts food products database. Retrieved November 22, 2026, from \url{{https://world.openfoodfacts.org}} (ODbL 1.0).}}
-    \item \textbf{{Justification \& Label Quality:}} Pairs crowd-sourced nutrition tables, ingredients, additives, and categories with NOVA 1--4 labels. Contributor misspellings, unparsed composite ingredients, and missing additive tags (\texttt{{additives\_n = 0}} despite chemical flavorings in text) impose a realistic noise ceiling near $\sim 98\%$.
+    \item \textbf{{Inputs \& Label Quality:}} The database pairs nutrition, ingredients, additives, and categories with recorded NOVA labels. Missing additive counts are stored as zero, so a recorded zero can reflect either an absent count or a reported count of zero.
 \end{{itemize}}
 
 % ============================================================================
 % SECTION 2
 % ============================================================================
 \section{{Exploratory Data Analysis, Cleaning \& Preprocessing}}
-Streaming {n_scanned:,}+ BSON records via \texttt{{src/filter\_dataset.py}} enforced: (1) \texttt{{nova\_group}} $\in \{{1,2,3,4\}}$; (2) non-empty \texttt{{product\_name}} and barcode deduplication; (3) physical bounds ($0 \le \text{{kcal}} \le 1000$, macros $\le 100$\,g, sodium $\le 40$\,g, additives $\le 100$, ingredients $\le 500$); and (4) $\ge 3$ core nutrients plus macro consistency (\texttt{{sugars <= carbs + 0.5}}, \texttt{{saturated\_fat <= fat + 0.5}}). Final dataset: \textbf{{{n_total:,} products}} (NOVA 1: \textbf{{{n_counts.get(1,0):,}}} [{n_counts.get(1,0)/n_total*100:.1f}\%], NOVA 2: \textbf{{{n_counts.get(2,0):,}}} [{n_counts.get(2,0)/n_total*100:.1f}\%], NOVA 3: \textbf{{{n_counts.get(3,0):,}}} [{n_counts.get(3,0)/n_total*100:.1f}\%], NOVA 4: \textbf{{{n_counts.get(4,0):,}}} [{n_counts.get(4,0)/n_total*100:.1f}\%]).
+The filter streamed {n_scanned:,} BSON records using \path{{src/filter_dataset.py}}. Each product needed a valid NOVA group, a name, and at least three recorded core nutrients. The filter removed duplicate barcodes and enforced plausibility limits (up to 1,000 kcal, 100 g for each macronutrient, 40 g sodium, 100 additives, and 500 ingredients). Sugars could exceed total carbohydrates by at most 0.5 g, and saturated fat could exceed total fat by at most 0.5 g. The final dataset contains \textbf{{{n_total:,} products}}: NOVA 1 has {n_counts.get(1,0):,}, NOVA 2 has {n_counts.get(2,0):,}, NOVA 3 has {n_counts.get(3,0):,}, and NOVA 4 has {n_counts.get(4,0):,}.
 
 \begin{{itemize}}[leftmargin=*,nosep]
     \item \textbf{{No Target Proxy:}} Excluded \texttt{{nutriscore\_grade}} (a downstream composite score) from all features.
@@ -376,23 +376,25 @@ Streaming {n_scanned:,}+ BSON records via \texttt{{src/filter\_dataset.py}} enfo
 % SECTION 3 & 4
 % ============================================================================
 \section{{Group-Aware Train/Test Split \& Validation Design}}
-To prevent brand/pack-size leakage, \texttt{{src/eda\_and\_preprocess.py}} groups items via Disjoint-Set (Union-Find) sharing normalized \texttt{{product\_name}} or distinctive \texttt{{ingredients\_text}} ($\ge 40$ chars, $\ge 6$ words). \texttt{{StratifiedGroupKFold(n\_splits=5, random\_state=42)}} yields \textbf{{{n_train:,} train}} and \textbf{{{n_test:,} test}} rows with \textbf{{0 shared product groups}}. All tuning, 5-fold CV, imputers, scalers, TF-IDF, and SVD transforms fit strictly on training folds.
+\path{{src/eda_and_preprocess.py}} uses Union-Find to group items sharing a normalized name or a distinctive ingredient string ($\ge 40$ characters, $\ge 6$ words). A stratified group split yields \textbf{{{n_train:,} train}} and \textbf{{{n_test:,} test}} rows with \textbf{{0 shared product groups}}. Near-duplicates with different normalized text can still cross the split.
+
+Decision Tree and Random Forest tuning uses three group folds. The dense benchmark uses five group folds after fitting preprocessing on the full training partition, so dense validation folds can influence the preprocessing. The sparse benchmark fits preprocessing within each of its five training folds. Both final preprocessors are fitted on the training partition before scoring the held-out set.
 
 \section{{Feature Engineering: 125-Dense SVD vs.\ 6,976 Sparse TF-IDF + Domain}}
 \begin{{table}}[H]
 \centering
 \small
-\begin{{tabularx}}{{\textwidth}}{{@{{}}p{{3.4cm}} X p{{4.4cm}}@{{}}}}
+\begin{{tabularx}}{{\textwidth}}{{@{{}}>{{\raggedright\arraybackslash}}p{{3.4cm}} >{{\raggedright\arraybackslash}}X >{{\raggedright\arraybackslash}}p{{4.4cm}}@{{}}}}
 \toprule
 \textbf{{Pipeline}} & \textbf{{Engineered Components}} & \textbf{{Impact}} \\
 \midrule
 \textbf{{125-Dense SVD}} (Models 01--11) &
-11 raw nutrients/counts + 9 \texttt{{miss\_*}} flags + 10 UPF/market/text stats + 9 nutrient ratios (\texttt{{sugar\_to\_carb}}, \texttt{{sat\_fat\_to\_fat}}, \texttt{{macro\_cal\_diff}}, etc.) + 85 \texttt{{TruncatedSVD}} components (45 ingredients, 25 categories, 15 additives). &
+11 raw nutrients and counts, 9 missingness flags, 20 derived features, and 85 \texttt{{TruncatedSVD}} components (45 ingredients, 25 categories, 15 additives). &
 Compact tabular input for all classical models, PCA, and permutation analysis (LightGBM: {lgb09_acc:.2f}\%). \\
 \addlinespace
 \textbf{{6,976-Sparse TF-IDF}} (Models 12--14) &
-11 nutrients + \texttt{{miss\_*}} + 10 UPF regex flags (\texttt{{has\_flavoring}}, \texttt{{has\_sweetener\_syrup}}, \texttt{{has\_emulsifier\_gum}}, etc.) + 5,000 ingredient \& 1,000 name (1,2)-gram TF-IDF + 350 additive \& 650 category binary tags. &
-Preserves rare additive tokens lost in SVD, lifting LightGBM to {lgb12_acc:.2f}\% and Blend to {blend14_acc:.2f}\%. \\
+11 raw nutrients and counts, missingness flags, 10 domain features, and sparse text features capped at 5,000 ingredient terms, 1,000 product-name terms, 350 additive tags, and 650 category tags. &
+Retains individual text features. Test accuracy reached {lgb12_acc:.2f}\% for LightGBM and {blend14_acc:.2f}\% for the blend. \\
 \bottomrule
 \end{{tabularx}}
 \end{{table}}
@@ -400,10 +402,10 @@ Preserves rare additive tokens lost in SVD, lifting LightGBM to {lgb12_acc:.2f}\
 % ============================================================================
 % SECTION 5
 % ============================================================================
-\section{{Model Architecture, Hyperparameter Tuning \& Sparse GBDT Blend}}
+\section{{Model Setup, Tuning \& Sparse Blend}}
 \begin{{itemize}}[leftmargin=*,nosep]
-    \item \textbf{{Dense Non-Neural Suite (01--11):}} Majority baseline (\texttt{{01}}); \texttt{{StratifiedGroupKFold}} GridSearch-tuned Decision Tree (\texttt{{02}}: \texttt{{max\_depth={dt_p['max_depth']}, min\_samples\_leaf={dt_p['min_samples_leaf']}, ccp\_alpha={dt_p['ccp_alpha']}}}) and Random Forest (\texttt{{03}}: \texttt{{n\_estimators=160, max\_depth={rf_p['max_depth']}, min\_samples\_leaf={rf_p['min_samples_leaf']}}}); Logistic Regression on 125 scaled features (\texttt{{04}}) vs.\ PCA + LogReg (\texttt{{05}}: \textbf{{{n_pca95} components}} retaining \textbf{{{pca95_pct:.2f}\%}} variance); all 5 boosting families (\texttt{{06}} AdaBoost, \texttt{{07}} sklearn GB, \texttt{{08}} CUDA XGBoost, \texttt{{09}} LightGBM, \texttt{{10}} GPU CatBoost); plus RF+LGBM+CatBoost Soft Voting (\texttt{{11}}).
-    \item \textbf{{Sparse TF-IDF Extension (12--14):}} \texttt{{12. LightGBM}} (\texttt{{n\_estimators=800, num\_leaves=63, lr=0.04}}), \texttt{{13. XGBoost}} (\texttt{{n\_estimators=700, max\_depth=8, hist}}), and \texttt{{14. 65/35 Blend}}.
+    \item \textbf{{Dense Non-Neural Suite (01--11):}} Majority baseline (01), tuned Decision Tree (02, depth {dt_p['max_depth']}, minimum leaf size {dt_p['min_samples_leaf']}, pruning penalty {dt_p['ccp_alpha']}), and tuned Random Forest (03, 160 trees, depth {rf_p['max_depth']}, minimum leaf size {rf_p['min_samples_leaf']}). Logistic Regression uses all 125 scaled features (04) or {n_pca95} PCA components retaining {pca95_pct:.2f}\% of variance (05). Models 06--10 are AdaBoost, scikit-learn Gradient Boosting, XGBoost, LightGBM, and CatBoost. Model 11 combines Random Forest, LightGBM, and CatBoost by soft voting.
+    \item \textbf{{Sparse TF-IDF Extension (12--14):}} LightGBM (12) uses 800 trees, 63 leaves, and a 0.04 learning rate. XGBoost (13) uses 700 depth-8 trees and histogram splits. The blend (14) weights their probabilities 65/35.
 \end{{itemize}}
 
 \begin{{figure}}[H]
@@ -415,8 +417,8 @@ Preserves rare additive tokens lost in SVD, lifting LightGBM to {lgb12_acc:.2f}\
 \end{{minipage}}\hfill
 \begin{{minipage}}{{0.48\textwidth}}
     \centering
-    \includegraphics[width=\linewidth]{{{imgs["mod_dt"]}}}
-    \caption*{{(b) Decision Tree Depth \& CCP Tuning}}
+    \includegraphics[width=\linewidth,trim=23bp 0 0 0,clip]{{{imgs["mod_dt"]}}}
+    \caption*{{(b) Decision Tree Tuning (3-Fold CV Macro-F1)}}
 \end{{minipage}}
 \caption{{Dimensionality selection (PCA 95\% variance threshold) and Decision Tree complexity pruning.}}
 \end{{figure}}
@@ -425,7 +427,7 @@ Preserves rare additive tokens lost in SVD, lifting LightGBM to {lgb12_acc:.2f}\
 % SECTION 6
 % ============================================================================
 \section{{Complete Benchmark Results (Held-Out Test Set $N = {n_test:,}$)}}
-Table~\ref{{tab:all_models}} reports all Section 4 metrics alongside 5-fold Group CV and ordinal metrics (\textbf{{Adj $\pm 1$ NOVA}}, \textbf{{Sev $1\leftrightarrow 4$}}).
+Table~\ref{{tab:all_models}} reports test accuracy, macro- and weighted F1, ROC-AUC, five-fold group validation accuracy, training and inference times, and model size. Adjacent accuracy counts predictions within one NOVA group of the recorded label. Severe errors interchange NOVA 1 and 4.
 
 \begin{{table}}[H]
 \centering
@@ -512,7 +514,7 @@ Table~\ref{{tab:all_models}} reports all Section 4 metrics alongside 5-fold Grou
 \end{{figure}}
 
 \subsection{{Activity E --- Systematic Error Analysis \& Label Noise Audit}}
-Dense LightGBM (\texttt{{09}}) makes {extra_sum['lightgbm_test_errors']:,} errors; XGBoost, LightGBM, and RF agree on \textbf{{{extra_sum['consensus_errors_top3_models']:,}}}, and \textbf{{{cons5:,} items ({cons5_pct:.2f}\%)}} fail across all top 5 model families due to crowd-sourced annotation noise (e.g., emulsified chocolates tagged NOVA 3). The main confusion is \textbf{{NOVA $3 \leftrightarrow 4$}} ({nova34_errs:,}/{extra_sum['lightgbm_test_errors']:,} errors), with higher error rates when \texttt{{additives\_n == 0}} ({char_map.get('Zero_Additives:additives_n == 0', 0):.2f}\% vs.\ {char_map.get('Zero_Additives:additives_n > 0', 0):.2f}\%) or 2+ nutrients are missing ({char_map.get('Missing_Nutrients:2+ Missing Nutrients', 0):.2f}\% vs.\ {char_map.get('Missing_Nutrients:Complete/1 Missing', 0):.2f}\%).
+Dense LightGBM disagrees with the recorded label on {extra_sum['lightgbm_test_errors']:,} test products. XGBoost, LightGBM, and Random Forest share \textbf{{{extra_sum['consensus_errors_top3_models']:,}}} errors. Five classifiers share errors on \textbf{{{cons5:,} products ({cons5_pct:.2f}\%)}}. These disagreements identify examples for manual review. The most frequent confusion is between \textbf{{NOVA 3 and 4}} ({nova34_errs:,} of {extra_sum['lightgbm_test_errors']:,} dense LightGBM errors). Dense LightGBM's error rate is higher when the recorded additive count is zero ({char_map.get('Zero_Additives:additives_n == 0', 0):.2f}\% vs.\ {char_map.get('Zero_Additives:additives_n > 0', 0):.2f}\%) or at least two nutrients are missing ({char_map.get('Missing_Nutrients:2+ Missing Nutrients', 0):.2f}\% vs.\ {char_map.get('Missing_Nutrients:Complete/1 Missing', 0):.2f}\%).
 
 \begin{{table}}[H]
 \centering
@@ -551,7 +553,7 @@ Dense LightGBM (\texttt{{09}}) makes {extra_sum['lightgbm_test_errors']:,} error
 \end{{figure}}
 
 \subsection{{Activity F --- Interpretability, Permutation Drivers \& 2D Separation}}
-Shuffling \texttt{{{tex_esc(p0['Feature'])}}} drops test Macro-F1 by \textbf{{{p0['MacroF1_Drop_Mean']:.4f}}}, followed by \texttt{{{tex_esc(p1['Feature'])}}} ({p1['MacroF1_Drop_Mean']:.4f}) and \texttt{{{tex_esc(p2['Feature'])}}} ({p2['MacroF1_Drop_Mean']:.4f}). Mean predicted confidence cleanly separates correct predictions (\textbf{{{extra_sum['mean_confidence_correct']*100:.2f}\%}}) from errors (\textbf{{{extra_sum['mean_confidence_wrong']*100:.2f}\%}}).
+For dense LightGBM, shuffling \path{{{p0['Feature']}}} reduces test macro-F1 by \textbf{{{p0['MacroF1_Drop_Mean']:.4f}}}. The next largest reductions are for \path{{{p1['Feature']}}} ({p1['MacroF1_Drop_Mean']:.4f}) and \path{{{p2['Feature']}}} ({p2['MacroF1_Drop_Mean']:.4f}). Mean predicted confidence is \textbf{{{extra_sum['mean_confidence_correct']*100:.2f}\%}} on correct predictions and \textbf{{{extra_sum['mean_confidence_wrong']*100:.2f}\%}} on errors.
 
 \begin{{table}}[H]
 \centering
@@ -588,9 +590,9 @@ Shuffling \texttt{{{tex_esc(p0['Feature'])}}} drops test Macro-F1 by \textbf{{{p
 \begin{{minipage}}{{0.48\textwidth}}
     \centering
     \includegraphics[width=\linewidth]{{{imgs["ext_cal"]}}}
-    \caption*{{(d) Confidence Calibration ({extra_sum['mean_confidence_correct']*100:.1f}\% vs.\ {extra_sum['mean_confidence_wrong']*100:.1f}\%)}}
+    \caption*{{(d) Confidence by Prediction Outcome}}
 \end{{minipage}}
-\caption{{Model interpretability, feature drivers, 2D manifold separation, and confidence calibration.}}
+\caption{{Feature importance, 2D projections, and confidence distributions for correct and incorrect predictions.}}
 \end{{figure}}
 
 % ============================================================================
@@ -598,24 +600,25 @@ Shuffling \texttt{{{tex_esc(p0['Feature'])}}} drops test Macro-F1 by \textbf{{{p
 % ============================================================================
 \section{{Limitations, Deployment UI \& Reproducibility}}
 \begin{{itemize}}[leftmargin=*,nosep]
-    \item \textbf{{Limitations:}} (1) $\sim${cons5_pct:.1f}\% Open Food Facts crowd-sourced label noise ceiling; (2) NOVA $3 \leftrightarrow 4$ boundary ambiguity on artisanal vs.\ industrial items; (3) sparse inference trade-off ($\sim${champ_inf_s:.2f}\,s vs.\ $\sim${lgb09_inf_s:.2f}\,s on {n_test:,} rows for +{champ_acc - lgb09_acc:.2f}\% accuracy).
-    \item \textbf{{Interactive UI (\texttt{{app.py}}):}} Integrates all {len(merged)} models via \texttt{{src/inference\_pipeline.py}} for live single/batch predictions, UPF triggers, benchmarks, and Extra Analysis.
+    \item \textbf{{Limitations:}} Estimating the source-label error rate or an accuracy ceiling requires independent labels. In the recorded benchmark, sparse LightGBM improved on dense LightGBM by {champ_acc - lgb09_acc:.2f} percentage points of accuracy. Batch inference on {n_test:,} rows took {champ_inf_s:.2f}\,s for sparse LightGBM and {lgb09_inf_s:.2f}\,s for dense LightGBM.
+    \item \textbf{{Interactive UI (\texttt{{app.py}}):}} Offers {len(merged) - 1} selectable predictors through \path{{src/inference_pipeline.py}} for live single-product and batch predictions. The dashboard displays the saved benchmarks and extra analysis.
+    \item \textbf{{Hardware:}} The app and current training commands run on CPU. The tables retain the original CUDA/GPU model names for traceability. Retraining can change scores and timings.
 \end{{itemize}}
 
 \begin{{table}}[H]
 \centering
 \footnotesize
 \caption{{End-to-End Pipeline Run Order \& Reproducibility Map.}}
-\begin{{tabularx}}{{\textwidth}}{{@{{}}p{{1.6cm}} p{{4.5cm}} X@{{}}}}
+\begin{{tabularx}}{{\textwidth}}{{@{{}}l >{{\raggedright\arraybackslash}}p{{4.5cm}} >{{\raggedright\arraybackslash}}X@{{}}}}
 \toprule
 \textbf{{Stage}} & \textbf{{Script / Entrypoint}} & \textbf{{Output \& Responsibility}} \\
 \midrule
-Step 1 & \texttt{{src/filter\_dataset.py}} & Streams {n_scanned:,} BSON docs $\rightarrow$ \texttt{{nova\_cleaned\_final.csv}} ({n_total:,} rows). \\
-Step 2--3 & \texttt{{src/eda\_and\_preprocess.py}} & 4 EDA plots, zero-leakage split ({n_train:,}/{n_test:,}), 125 SVD features. \\
-Step 4 & \texttt{{src/train\_and\_benchmark.py}} & Tunes \& benchmarks Dense Models 01--11 (5-fold Group CV + test). \\
-Step 5 & \texttt{{src/extra\_analysis.py}} & Runs Activities A (Ablation), E (Error Audit), and F (Explainability). \\
-Step 6 & \texttt{{src/train\_sparse\_models.py}} & 6,976 sparse TF-IDF GBDTs: LGBM ({lgb12_acc:.2f}\%), XGB ({xgb13_acc:.2f}\%), Blend ({blend14_acc:.2f}\%). \\
-UI / LaTeX & \texttt{{app.py}}, \texttt{{src/generate\_latex\_report.py}} & Streamlit UI \& \texttt{{docs/latex\_report/main.tex}} + \texttt{{images/}}. \\
+Step 1 & \path{{src/filter_dataset.py}} & Filters {n_scanned:,} BSON records into a cleaned CSV ({n_total:,} rows). \\
+Step 2--3 & \path{{src/eda_and_preprocess.py}} & EDA plots, group-aware split ({n_train:,}/{n_test:,}), and 125 dense features. \\
+Step 4 & \path{{src/train_and_benchmark.py}} & Tunes and benchmarks dense models 01--11. \\
+Step 5 & \path{{src/extra_analysis.py}} & Runs Activities A (Ablation), E (Error Audit), and F (Explainability). \\
+Step 6 & \path{{src/train_sparse_models.py}} & Trains and evaluates sparse LightGBM and XGBoost and evaluates their blend. \\
+UI / LaTeX & \path{{app.py}}, \path{{src/generate_latex_report.py}} & Launches the app or regenerates the report source and images. \\
 \bottomrule
 \end{{tabularx}}
 \end{{table}}

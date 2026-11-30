@@ -44,7 +44,7 @@ Project/
 │       ├── main.tex
 │       └── images/                     # All 16 EDA, Model Benchmark & Extra Analysis PNG figures
 ├── src/
-│   ├── filter_dataset.py               # Step 1: Stream MongoDB BSON archive -> vetted balanced CSV (140,864 rows)
+│   ├── filter_dataset.py               # Step 1: Filter the raw archive into a quota-sampled dataset
 │   ├── eda_and_preprocess.py           # Step 2–3: EDA plots, group-aware 80/20 split, 125 SVD features
 │   ├── train_and_benchmark.py          # Step 4: Tune & benchmark Dense Models 01–11 (5-fold CV + holdout test)
 │   ├── extra_analysis.py               # Step 5: Activity A (Ablation), E (Error/Noise Audit), F (Interpretability & 2D map)
@@ -66,43 +66,64 @@ Project/
 
 ## Environment Setup
 
-Verified on **Python 3.12** (Windows 11, NVIDIA CUDA optional for GPU XGBoost/CatBoost):
+Run these commands from the repository root with **Python 3.12**.
 
-```bash
+```powershell
 python -m venv .venv
-# Windows PowerShell:
-.venv\Scripts\Activate.ps1
-# Linux / macOS:
-# source .venv/bin/activate
-
-pip install -r requirements.txt
+.\.venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt
 ```
+
+The first command creates an isolated Python environment, the second activates it, and the third installs the project's Python packages. On macOS or Linux, activate the environment with `source .venv/bin/activate`.
+
+### CPU and GPU requirements
+
+**No GPU is required.** The Streamlit app uses the saved models on CPU, and the retraining commands below also run on CPU. A CUDA installation is unnecessary for this workflow.
+
+| Model or experiment | Original training setting | Current training setting |
+|---|---|---|
+| Dense XGBoost (model 08) and the XGBoost feature ablation | NVIDIA GPU (`device="cuda"`) | CPU (`device="cpu"`) |
+| Dense CatBoost (model 10) | NVIDIA GPU (`task_type="GPU"`) | CPU (`task_type="CPU"`) |
+| Sparse XGBoost (model 13) | CPU | CPU |
+
+The saved benchmark keeps the original CUDA/GPU model names so the published results can be traced to the original run. Retraining on CPU can change scores and training times.
 
 ---
 
-## Exact Run Order
+## Launch the app with the saved models
 
-All pre-trained models and outputs are already included so you can launch the UI immediately, or reproduce every step in order:
+After setup, start the Streamlit dashboard from the repository root.
 
 ```bash
-# 1. (Optional — requires raw 94 GB MongoDB archive in dataset/raw/)
-python src/filter_dataset.py
-
-# 2. EDA, zero-leakage group-aware 80/20 split & 125-feature preprocessing
-python src/eda_and_preprocess.py
-
-# 3. Hyperparameter tuning, 5-fold CV & benchmark for Dense Models 01–11
-python src/train_and_benchmark.py
-
-# 4. Extra Analysis (Activity A: Ablation, E: Error Analysis, F: Permutation Importance & 2D Clustering)
-python src/extra_analysis.py
-
-# 5. Sparse TF-IDF + domain LightGBM, XGBoost & 65/35 Blend (Models 12–14)
-python src/train_sparse_models.py
-
-# 6. (Optional) Regenerate LaTeX Report & Images Folder
-python src/generate_latex_report.py
-
-# 7. Launch the Interactive Streamlit Dashboard
 streamlit run app.py
 ```
+
+The app loads the saved models and preprocessors for single-product prediction and batch CSV scoring. Its benchmark tab displays the saved results on the original held-out test set.
+
+## Reproduce the training and analysis
+
+Start with the included `dataset/processed/nova_cleaned_final.csv` and run these commands from the repository root in order. Retraining updates the saved models, metrics, and figures.
+
+| Step | Command | What it does |
+|---|---|---|
+| 1 | `python src/eda_and_preprocess.py` | Reads the cleaned CSV, creates the EDA figures and the group-aware 80/20 split, and writes the dense feature CSVs and fitted preprocessors. The feature CSVs are generated locally. |
+| 2 | `python src/train_and_benchmark.py` | Tunes and trains the 11 dense models, then writes the held-out scores, per-class metrics, confusion matrices, and benchmark figures. |
+| 3 | `python src/extra_analysis.py` | Runs the feature ablation, error analysis, and interpretability experiments (A, E, and F) using the dense models. Writes their tables and charts. |
+| 4 | `python src/train_sparse_models.py` | Fits the sparse TF-IDF preprocessor, trains LightGBM and XGBoost, and evaluates those two models and their 65/35 blend. Adds their results to the benchmark files. |
+| 5 | `python src/generate_latex_report.py` | Reads the saved results and regenerates `docs/latex_report/main.tex` and its figures. |
+
+### Optional raw-data extraction
+
+To start before the included cleaned CSV, install the BSON reader with `python -m pip install pymongo`. Put the uncompressed MongoDB archive at `dataset/raw/openfoodfacts-mongodbdump/openfoodfacts-mongodbdump` and run `python src/filter_dataset.py`. It filters the archive, writes the cleaned CSV and filtering summary, and prepares the input for Step 1 above.
+
+## Build the PDF report
+
+From the repository root, run the following commands with a LaTeX distribution that provides `pdflatex`:
+
+```text
+cd docs/latex_report
+pdflatex -halt-on-error main.tex
+pdflatex -halt-on-error main.tex
+```
+
+The first command moves into the directory containing the source and its `images/` folder. The first LaTeX pass builds the document and records cross-references. The second resolves those references. Submit the resulting `docs/latex_report/main.pdf`.

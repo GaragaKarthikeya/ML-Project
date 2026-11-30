@@ -100,7 +100,7 @@ for cfg_name, cols in ablation_configs.items():
     sub_models = {
         "Decision Tree": (DecisionTreeClassifier(max_depth=18, min_samples_leaf=5, ccp_alpha=0.0002, random_state=42), False),
         "Random Forest": (RandomForestClassifier(n_estimators=120, max_depth=28, min_samples_leaf=1, n_jobs=4, random_state=42), False),
-        "XGBoost (CUDA)": (xgb.XGBClassifier(n_estimators=300, learning_rate=0.07, max_depth=8, subsample=0.85, colsample_bytree=0.85, tree_method="hist", device="cuda", random_state=42, eval_metric="mlogloss"), True),
+        "XGBoost (CUDA)": (xgb.XGBClassifier(n_estimators=300, learning_rate=0.07, max_depth=8, subsample=0.85, colsample_bytree=0.85, tree_method="hist", device="cpu", random_state=42, eval_metric="mlogloss"), True),
         "LightGBM": (lgb.LGBMClassifier(n_estimators=350, learning_rate=0.07, max_depth=9, num_leaves=63, subsample=0.85, colsample_bytree=0.85, n_jobs=4, random_state=42, verbose=-1), False),
     }
 
