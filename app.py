@@ -492,9 +492,13 @@ with tab2:
                 display_cols = [c for c in ["code", "product_name"] if c in out_df.columns] + [
                     "predicted_nova_group", "predicted_label", "confidence_pct"
                 ]
+                if len(out_df) > 50:
+                    st.success(f"Scored all **{len(out_df):,}** rows! Previewing the first 50 rows below — download the CSV button for all **{len(out_df):,}** predictions.")
+                else:
+                    st.success(f"Scored all **{len(out_df):,}** rows!")
                 st.dataframe(out_df[display_cols].head(50), width="stretch", hide_index=True)
                 st.download_button(
-                    "⬇️ Download Scored Predictions CSV",
+                    f"⬇️ Download All {len(out_df):,} Scored Predictions (CSV)",
                     data=out_df.to_csv(index=False).encode("utf-8"),
                     file_name="nova_batch_predictions.csv",
                     mime="text/csv",
