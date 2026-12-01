@@ -6,7 +6,7 @@ Integrates directly with the saved 14-model non-neural ML pipeline (models/*.job
 and train-fitted preprocessing transformers (models/preprocessors/*.joblib).
 
 Run:
-    streamlit run E:/ML/Project/app.py
+    streamlit run app.py
 """
 
 import os
